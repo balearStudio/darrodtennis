@@ -39,6 +39,16 @@ export function businessSchema(locale: Locale, description: string) {
     },
     areaServed: { "@type": "Place", name: "Gran Canaria" },
     sport: ["Tennis", "Padel"],
+    // Lessons every day, 08:00–21:00 (client, Nov 2026) — same as the booking
+    // widget's OPEN_HOUR / CLOSE_HOUR in booking.ts.
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+      ],
+      opens: "08:00",
+      closes: "21:00",
+    },
   };
 }
 
