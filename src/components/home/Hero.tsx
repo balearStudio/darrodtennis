@@ -27,6 +27,7 @@ export async function Hero() {
         />
         <HeroVideo
           src="/videos/club.mp4"
+          poster="/images/club-courts.jpg"
           style={{
             objectPosition: "52% 46%",
             filter: "saturate(0.82) contrast(1.06) brightness(0.88)",

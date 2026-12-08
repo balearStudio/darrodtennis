@@ -12,9 +12,13 @@ import { BASE_PATH } from "@/lib/site";
  */
 export function HeroVideo({
   src,
+  poster,
   style,
 }: {
   src: string;
+  /** Same still as the hero <Img>. Also the thumbnail Google uses when it
+   *  detects the video while rendering the page (Search Console asked for one). */
+  poster: string;
   style?: React.CSSProperties;
 }) {
   const ref = useRef<HTMLVideoElement | null>(null);
@@ -44,7 +48,7 @@ export function HeroVideo({
 
   if (!play) return null;
 
-  const resolved = src.startsWith("/") ? `${BASE_PATH}${src}` : src;
+  const resolve = (path: string) => (path.startsWith("/") ? `${BASE_PATH}${path}` : path);
 
   return (
     <video
@@ -53,7 +57,8 @@ export function HeroVideo({
         playing ? "opacity-100" : "opacity-0"
       }`}
       style={style}
-      src={resolved}
+      src={resolve(src)}
+      poster={resolve(poster)}
       autoPlay
       muted
       loop
